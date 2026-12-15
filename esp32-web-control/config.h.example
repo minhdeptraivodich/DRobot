@@ -1,0 +1,9 @@
+#pragma once
+// Copy to config.h and fill locally. Never publish Wi-Fi/password/control key.
+#define WIFI_SSID "YOUR_WIFI_2_4_GHZ"
+#define WIFI_PASSWORD "YOUR_WIFI_PASSWORD"
+// Same private key as ROBOT_CONTROL_KEY in backend/.env, minimum 24 characters.
+#define ROBOT_CONTROL_KEY "replace-with-your-random-control-key"
+// Safer default: Python may still read /sensors but old unauthenticated /cmd is disabled.
+// Only enable on a trusted private LAN, and never operate Python and web together.
+#define ALLOW_LEGACY_HTTP_CONTROL false

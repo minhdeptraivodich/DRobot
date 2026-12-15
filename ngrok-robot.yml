@@ -1,0 +1,17 @@
+on_http_request:
+  - actions:
+      - type: oauth
+        config:
+          provider: google
+  - expressions:
+      - "!(actions.ngrok.oauth.identity.email in ['npminh280205@gmail.com', 'mp280205@gmail.com'])"
+    actions:
+      - type: deny
+        config:
+          status_code: 403
+  - expressions:
+      - "req.method == 'DELETE'"
+    actions:
+      - type: deny
+        config:
+          status_code: 403

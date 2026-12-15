@@ -1,0 +1,42 @@
+node_modules/
+dist/
+.env
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+frontend/.vite/
+backend/coverage/
+esp32-example/config.h
+esp32-encoder/config.h
+esp32-web-control/config.h
+thucte-web/config.h
+thucte-web/mqtt_config.h
+.tools/
+*.tsbuildinfo
+__pycache__/
+mqtt-data-server/run-archive/
+mqtt-data-server/.camera-settings.json*
+*.mp4
+~$*
+
+# Bao cao, ban ve PCB/co khi va file khong phuc vu chay du an
+*.docx
+*.doc
+*.pdf
+*.zip
+*.kicad_pcb
+*.kicad_sch
+*.fzz
+*.SLDPRT
+baocaotuan6/
+De_mo_rong_ESP32_30P_Bao_cao/
+PCB_DRobotExam_RevB_1Mat/
+So_do_nguyen_ly_co_Web_dieu_khien.png
+So_do_noi_day_PCB_DRobotExam.png
+export_t50_pdf.py
+yolov8n.pt
+backend/.env (2).example
+thucte-web/config (2).h.exmaple
+
+

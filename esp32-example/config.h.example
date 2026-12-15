@@ -1,0 +1,14 @@
+#pragma once
+
+// Sao chép tệp này thành config.h rồi điền thông tin của bạn.
+#define WIFI_SSID "TEN_WIFI"
+#define WIFI_PASSWORD "MAT_KHAU_WIFI"
+#define SERVER_URL "http://192.168.1.100:3001/api/telemetry"
+#define API_KEY "THAY_BANG_API_KEY_TRONG_BACKEND_ENV"
+#define DEVICE_ID "ESP32_01"
+#define DHT_PIN 4
+#define DHT_TYPE DHT22  // Đổi thành DHT11 nếu dùng cảm biến DHT11.
+
+// Với SERVER_URL dạng https://, dán chứng chỉ CA gốc PEM tại đây.
+// Thiết bị sẽ không gửi nếu thiếu CA, tránh bỏ qua kiểm tra TLS.
+#define ROOT_CA ""

@@ -1,0 +1,14 @@
+#pragma once
+// Use the actual mqtt_config.h privately; don't share credentials.
+#define ROBOT_MQTT_DEVICE_ID "ROBOT_01"
+#define ROBOT_MQTT_HOST "f5211c21.ala.asia-southeast1.emqxsl.com"
+#define ROBOT_MQTT_PORT 8883
+// Optional: publish read-only data for the independent InfluxDB dashboard.
+#define ROBOT_MQTT_MONITOR_ENABLED 0
+#define ROBOT_MQTT_USERNAME "replace-with-robot-user"
+#define ROBOT_MQTT_PASSWORD "replace-with-robot-password"
+static const char ROBOT_MQTT_CA_PEM[] = R"PEM(
+-----BEGIN CERTIFICATE-----
+REPLACE_WITH_DEPLOYMENT_CA
+-----END CERTIFICATE-----
+)PEM";

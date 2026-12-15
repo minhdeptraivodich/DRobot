@@ -1,0 +1,18 @@
+#pragma once
+// Keep the real config.h private.
+#define WIFI_SSID "YOUR_WIFI_2_4_GHZ"
+#define WIFI_PASSWORD "YOUR_WIFI_PASSWORD"
+#define ROBOT_CONTROL_KEY "replace-with-your-random-control-key"
+#define ENABLE_AP true
+#define AP_SSID "ESP32_MFAC_Robot_WEB"
+#define AP_PASSWORD "replace-this-ap-password"
+#define CONTROL_MODE_TCP 0
+#define ROBOT_MQTT_ENABLED 0
+// Confirm the actual ADC protection before enabling MQ-2.
+#define MQ2_ADC_WIRING_CONFIRMED false
+#define MQ2_AO_RATIO_KNOWN false
+#define MQ2_DIVIDER_RATIO 1.0f
+#define MQ2_GAS_THRESHOLD 1600
+#define TICKS_PER_WHEEL_REV (21.3f * 2.0f * 11.0f)
+#define ENCODER_SIGN_LEFT -1
+#define ENCODER_SIGN_RIGHT -1

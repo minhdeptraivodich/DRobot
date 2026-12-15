@@ -1,0 +1,187 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+model TrajectoryRun {
+  id String @id @default(cuid())
+  deviceId String
+  startedAt DateTime @default(now())
+  endedAt DateTime?
+  status String
+  definition String
+  summary String @default("{}")
+  samples TrajectorySample[]
+  @@index([deviceId, startedAt])
+}
+
+model TrajectorySample {
+  id Int @id @default(autoincrement())
+  runId String
+  run TrajectoryRun @relation(fields: [runId], references: [id])
+  data String
+  @@index([runId, id])
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model SensorReading {
+  id          Int      @id @default(autoincrement())
+  deviceId    String
+  temperature Float
+  humidity    Float
+  timestamp   DateTime @default(now())
+  receivedAt  DateTime @default(now())
+  source      String   @default("device")
+
+  @@index([deviceId, timestamp])
+  @@index([deviceId, receivedAt])
+  @@index([timestamp])
+}
+
+model AuthSession {
+  tokenHash String   @id
+  username  String
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+
+  @@index([expiresAt])
+}
+
+// Config is JSON so every tracking session can retain an immutable calibration snapshot.
+model RobotDevice {
+  deviceId        String @id
+  config          String
+  activeSessionId String?
+  activeStreamId  String?
+}
+
+model EncoderStream {
+  id           String    @id @default(cuid())
+  deviceId     String
+  externalId   String
+  source       String
+  lastSequence Float     @default(-1)
+  lastTimestamp DateTime?
+  retiredAt    DateTime?
+  samples      EncoderSample[]
+
+  @@unique([deviceId, externalId])
+}
+
+model RobotSession {
+  id        String   @id @default(cuid())
+  deviceId  String
+  source    String
+  config    String
+  reason    String
+  startedAt DateTime @default(now())
+  endedAt   DateTime?
+  samples   EncoderSample[]
+
+  @@index([deviceId, startedAt])
+}
+
+model EncoderSample {
+  id            Int @id @default(autoincrement())
+  deviceId      String
+  streamId      String
+  sessionId     String
+  sequence      Float
+  encoderLeft   Float
+  encoderRight  Float
+  timestamp     DateTime
+  receivedAt    DateTime @default(now())
+  stream        EncoderStream @relation(fields: [streamId], references: [id])
+  session       RobotSession @relation(fields: [sessionId], references: [id])
+  pose          RobotPose?
+
+  @@unique([streamId, sequence])
+  @@index([sessionId, id])
+  @@index([deviceId, id])
+}
+
+model RobotPose {
+  id              Int @id @default(autoincrement())
+  sampleId        Int @unique
+  sample          EncoderSample @relation(fields: [sampleId], references: [id])
+  x               Float
+  y               Float
+  theta           Float
+  distance        Float
+  deltaLeft       Float
+  deltaRight      Float
+  speedLeft       Float
+  speedRight      Float
+  linearVelocity  Float
+  angularVelocity Float
+  integrated      Boolean
+  breakBefore     Boolean
+  reason          String
+}
+
+// Independent read-only HTTP collector for the existing robot firmware /sensors.
+model RobotHttpSource {
+  deviceId        String @id
+  host            String
+  port            Int @default(80)
+  intervalMs      Int @default(500)
+  enabled         Boolean @default(true)
+  gasThreshold    Int @default(1600)
+  gasActive       Boolean @default(false)
+  gasHighSamples  Int @default(0)
+  lastReadingAt   DateTime?
+  lastTelemetryAt DateTime?
+  lastError       String?
+  odometryEnabled Boolean @default(false)
+  odometryStreamId String?
+  odometryLastError String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  snapshots       RobotSensorSnapshot[]
+
+  @@unique([host, port])
+}
+
+model RobotSensorSnapshot {
+  id               Int @id @default(autoincrement())
+  deviceId         String
+  robot            RobotHttpSource @relation(fields: [deviceId], references: [deviceId])
+  receivedAt       DateTime @default(now())
+  dhtOk            Boolean
+  temperature      Float?
+  humidity         Float?
+  mq2Sampled       Boolean
+  mq2Raw           Int?
+  mq2AdcVoltage    Float?
+  mq2AoVoltage     Float?
+  gasThreshold     Int
+  gasActive        Boolean
+  gasHighSamples   Int
+  batteryEnabled   Boolean
+  batteryValid     Boolean
+  batteryVoltage   Float?
+  batteryPercent   Float?
+  encoderLeft      Float
+  encoderRight     Float
+  deltaLeft        Float
+  deltaRight       Float
+  sampleState      String
+  direction        String?
+  pwm              Int?
+  wifiRssi         Int?
+  uptimeMs         Float
+  bootId           String?
+  encoderEpoch     Float?
+  controlProtocol  Int?
+  controlSeq       Float?
+  pwmLeft          Int?
+  pwmRight         Int?
+  balanceTrim      Float?
+  balanceEnabled   Boolean?
+
+  @@index([deviceId, id])
+  @@index([receivedAt])
+}

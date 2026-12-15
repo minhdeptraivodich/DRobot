@@ -1,0 +1,66 @@
+.live-connection { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin:20px 0; }
+.live-connection label { display:grid; gap:7px; font-size:12px; color:#53647a; }
+.live-connection input { width:100%; min-width:0; padding:10px; border:1px solid #dce6f6; border-radius:7px; background:#fff; color:#17243a; }
+.live-connection .robot-toolbar { grid-column:1/-1; margin:0; }
+.live-battery-value { font-size:22px; font-weight:700; margin:18px 0 12px; }
+.live-progress { display:block; width:100%; height:18px; accent-color:#2563eb; }
+.live-stale .robot-metric { background:#f8fafc; }
+.live-stale .robot-metric strong { color:#758295; }
+.drive-pad { display:grid; grid-template-areas:". forward ." "left stop right" ". back ."; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; max-width:570px; margin:18px auto; }
+.drive-button,.drive-stop { padding:15px 8px; min-height:65px; border:1px solid #ccd9ef; border-radius:9px; font-size:12px; font-weight:700; background:#2563eb; color:white; }
+.drive-button { touch-action:none; user-select:none; -webkit-user-select:none; }
+.drive-button.pressed { background:#1647a8; }
+.drive-stop { background:#bf3030 !important; color:white !important; }
+.drive-button:disabled,.drive-stop:disabled { opacity:.45; }
+.drive-pwm { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin:15px 0; font-size:13px; }
+.drive-pwm input { flex:1; min-width:120px; accent-color:#2563eb; }
+.robot-console-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:20px; align-items:start; }
+.sensor-stack { display:grid; gap:14px; }
+.sensor-card { min-width:0; padding:16px; border:1px solid #e2e8f0; background:#f8fafc; border-radius:9px; }
+.sensor-card h4 { margin:0 0 14px; color:#0f172a; font-size:13px; font-weight:700; }
+.sensor-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.sensor-pair>div { display:grid; gap:8px; min-width:0; }
+.sensor-pair span { font-size:12px; color:#64748b; }
+.sensor-pair strong { font-size:25px; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; color:#334155; }
+.sensor-pair small { font-size:12px; font-weight:500; }
+.sensor-pair .sensor-temperature { color:#ea580c; }
+.sensor-pair .sensor-humidity { color:#0284c7; }
+.sensor-battery { display:block; font-size:18px; margin-bottom:12px; color:#334155; }
+.gas-progress { margin:14px 0; accent-color:#d97706; }
+.sensor-gas-alert,.sensor-warning,.drive-lock-reason { border-radius:7px; padding:10px 12px; font-size:12px; line-height:1.6; font-weight:600; }
+.sensor-gas-alert.normal { color:#166534; background:#dcfce7; }
+.sensor-gas-alert.alarm { color:#991b1b; background:#fee2e2; }
+.sensor-gas-alert.unknown,.sensor-warning,.drive-lock-reason { color:#92400e; background:#fffbeb; border:1px solid #fde68a; }
+.sensor-threshold { display:flex; flex-wrap:wrap; align-items:end; gap:8px; margin:12px 0; }
+.sensor-threshold label { display:grid; gap:6px; color:#64748b; font-size:12px; flex:1; }
+.sensor-threshold input { border:1px solid #cbd5e1; background:white; border-radius:6px; padding:8px; width:100%; min-width:0; }
+.sensor-threshold button { border:1px solid #cbd5e1; background:white; border-radius:6px; padding:8px 10px; font-size:12px; }
+.gas-voice label { display:flex; gap:8px; align-items:center; font-size:12px; color:#475569; }
+.gas-voice input { accent-color:#2563eb; }
+.sensor-system { display:grid; gap:8px; margin:14px 0 0; font-size:12px; }
+.sensor-system>div { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+.sensor-system dt { color:#64748b; }
+.sensor-system dd { margin:0; color:#334155; font-weight:600; }
+.sensor-stale .sensor-pair strong { color:#94a3b8; }
+.drive-pwm { justify-content:space-between; }
+.drive-pwm input { flex-basis:100%; width:100%; }
+.drive-pad { margin:20px auto; }
+.drive-pad .drive-button { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:7px; min-height:92px; }
+.drive-arrow { font-size:25px; line-height:1; }
+.drive-pad .drive-button:disabled { opacity:1; color:#64748b; background:#e2e8f0; border-color:#cbd5e1; }
+.drive-button:focus-visible,.drive-stop:focus-visible { outline:3px solid #f59e0b; outline-offset:3px; }
+.drive-state-banner { display:grid; gap:8px; padding:14px; background:#e2e8f0; color:#1e293b; border-radius:8px; text-align:center; font-size:13px; }
+.drive-state-banner span { font-size:12px; }
+.drive-state-banner.holding { background:#dbeafe; color:#1e40af; }
+.drive-reset { margin-top:16px; }
+.live-history>summary { cursor:pointer; padding:16px; border:1px solid #e2e8f0; background:white; border-radius:8px; color:#334155; font-weight:600; font-size:13px; }
+.live-history>.robot-monitor { margin-top:16px; }
+.live-connection { grid-template-columns:minmax(120px,.7fr) minmax(160px,1fr) auto; margin:14px 0; align-items:end; }
+.live-connection .live-main-actions { grid-column:auto; align-self:end; gap:8px; }
+.live-advanced { grid-column:1/-1; font-size:12px; color:#64748b; }
+.live-advanced>summary { cursor:pointer; }
+.live-advanced-inputs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:12px; }
+.robot-controls>.robot-toolbar .drive-stop { min-height:40px; padding:9px 12px; }
+@media(max-width:1100px) { .robot-console-grid { grid-template-columns:minmax(0,1fr); } .robot-console-grid>.robot-controls { order:-1; } .live-connection { grid-template-columns:repeat(2,minmax(0,1fr)); } .live-connection .live-main-actions { grid-column:1/-1; } }
+@media(max-width:700px) { .live-connection { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:450px) { .live-connection { grid-template-columns:repeat(2,minmax(0,1fr)); } }
